@@ -3,7 +3,7 @@ import { afterEach, mock, test } from 'node:test'
 import { sendContactEmail } from '../src/services/contact.ts'
 
 afterEach(() => mock.restoreAll())
-const payload = { email: 'visitor@example.com', message: 'Olá!' }
+const payload = { email: 'visitor@example.com', message: 'Olá!', recaptchaToken: 'unit-token' }
 
 test('frontend envia POST JSON para o alias e retorna confirmação', async () => {
   const request = mock.method(globalThis, 'fetch', async () => Response.json({ message: 'E-mail enviado com sucesso.' }))

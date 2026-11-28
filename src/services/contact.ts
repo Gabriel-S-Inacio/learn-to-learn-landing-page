@@ -1,6 +1,7 @@
 export interface ContactPayload {
   email: string
   message: string
+  recaptchaToken: string
 }
 
 export async function sendContactEmail(data: ContactPayload) {

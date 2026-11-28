@@ -53,9 +53,11 @@ Configure exclusivamente no .env local ou no ambiente das functions da hospedage
 
 Os enderecos de .env.example sao ilustrativos e a senha esta vazia. Nunca publique .env, senhas ou arquivos de estado da Netlify. Nao use prefixo VITE_ para credenciais: esse prefixo pode expo-las ao navegador.
 
+Configure tambem VITE_RECAPTCHA_SITE_KEY (chave publica v2 Checkbox) e RECAPTCHA_SECRET_KEY (somente backend). Sem configuracao o envio fica bloqueado; nao ha bypass. Em producao ALLOWED_ORIGIN e obrigatoria. O .env existente nao deve ser sobrescrito. Veja [o guia atualizado](docs/atividade-landing-page.md) para configurar os dominios e escopos da Netlify.
+
 ## Formulario de contato
 
-O cliente envia POST JSON para /api/send-email, encaminhado para /.netlify/functions/send-email. O payload contem email e message.
+O cliente envia POST JSON para /api/send-email, encaminhado para /.netlify/functions/send-email. O payload contem email, message e recaptchaToken. O backend exige a validacao reCAPTCHA antes de criar o transporte SMTP.
 
 O servidor valida os campos, limita o e-mail a 254 caracteres e a mensagem a 5000, escapa o HTML e trata erros sem retornar detalhes internos do provedor. O visitante e usado como replyTo; o destinatario e definido apenas por CONTACT_EMAIL no servidor. Nao ha banco de dados nem autenticacao.
 
@@ -67,7 +69,7 @@ npm run lint
 npm run build
 ```
 
-Os testes usam mocks e um servidor SMTP local efemero; nao enviam mensagens externas nem precisam de credenciais reais. O build gera dist, que nao e versionado. O comando npm run preview permite conferir o frontend compilado, sem as functions.
+Os testes usam exclusivamente mocks, sem servidor SMTP, sem conexoes externas e sem credenciais reais. npm run typecheck tambem verifica os testes. O build gera dist, que nao e versionado. O comando npm run preview permite conferir o frontend compilado, sem as functions.
 
 A interface e o recebimento real de e-mail foram homologados manualmente pelo autor. Os depoimentos, avatares e planos sao ilustrativos para demonstracao academica. As imagens complementares do Hero permanecem pendentes, conforme a documentacao.
 

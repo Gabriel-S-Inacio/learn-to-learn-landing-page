@@ -8,9 +8,11 @@ const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => (
 export const handler: Handler = async (event) => {
   const origin = event.headers.origin ?? event.headers.Origin ?? ''
   const allowedOrigin = process.env.ALLOWED_ORIGIN ?? ''
+  const production = process.env.CONTEXT === 'production' || process.env.NODE_ENV === 'production'
+  const localOrigins = ['http://localhost:8888', 'http://127.0.0.1:8888', 'http://localhost:5174', 'http://127.0.0.1:5174']
   const headers = {
     'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': allowedOrigin || origin,
+    'Access-Control-Allow-Origin': allowedOrigin || (localOrigins.includes(origin) ? origin : ''),
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     Vary: 'Origin',
@@ -20,7 +22,16 @@ export const handler: Handler = async (event) => {
     statusCode, headers, body: JSON.stringify(body),
   })
 
-  if (allowedOrigin && origin && origin !== allowedOrigin) {
+  if (production && !allowedOrigin) return respond(503, { error: 'Contato indisponível: origem não configurada.' })
+  if (allowedOrigin) {
+    try {
+      const url = new URL(allowedOrigin)
+      if (!['http:', 'https:'].includes(url.protocol) || url.origin !== allowedOrigin) throw new Error('Invalid origin')
+    } catch {
+      return respond(503, { error: 'Contato indisponível: origem inválida.' })
+    }
+  }
+  if (origin && (allowedOrigin ? origin !== allowedOrigin : !localOrigins.includes(origin))) {
     return respond(403, { error: 'Origem não permitida.' })
   }
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers, body: '' }
@@ -50,6 +61,33 @@ export const handler: Handler = async (event) => {
     return respond(422, { error: 'E-mail inválido.' })
   }
   if (message.length > 5000) return respond(422, { error: 'A mensagem deve ter até 5000 caracteres.' })
+
+  if (typeof data.recaptchaToken !== 'string' || !data.recaptchaToken.trim() || data.recaptchaToken.length > 4096) {
+    return respond(422, { error: 'Confirme o reCAPTCHA antes de enviar.' })
+  }
+  const secret = process.env.RECAPTCHA_SECRET_KEY?.trim()
+  if (!secret || (production && secret.startsWith('6LeIxAcT'))) {
+    return respond(503, { error: 'Contato indisponível: reCAPTCHA não configurado.' })
+  }
+  try {
+    const verification = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret, response: data.recaptchaToken }),
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!verification.ok) throw new Error('Verification unavailable')
+    const result: unknown = await verification.json()
+    if (!result || typeof result !== 'object' || !('success' in result) || result.success !== true) {
+      return respond(403, { error: 'reCAPTCHA inválido ou expirado. Confirme novamente.' })
+    }
+    const expectedHosts = allowedOrigin ? [new URL(allowedOrigin).hostname] : ['localhost', '127.0.0.1']
+    if (!('hostname' in result) || typeof result.hostname !== 'string' || !expectedHosts.includes(result.hostname)) {
+      return respond(403, { error: 'Origem do reCAPTCHA não permitida.' })
+    }
+  } catch {
+    return respond(503, { error: 'Não foi possível validar o reCAPTCHA. Tente novamente.' })
+  }
 
   const { SMTP_HOST, SMTP_USER, SMTP_PASS, CONTACT_EMAIL } = process.env
   const port = Number(process.env.SMTP_PORT ?? 587)

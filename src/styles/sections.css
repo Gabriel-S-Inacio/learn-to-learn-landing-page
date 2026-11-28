@@ -21,4 +21,11 @@
 .contact-form label { font-weight: var(--fw-bold); }
 .contact-form [role='status'] { min-height: 1.6em; }
 .contact-form button:disabled { opacity: 0.65; cursor: wait; }
+.learning-animation { width: 6rem; height: 6rem; margin-inline: auto; pointer-events: none; }
+.captcha-widget { max-width: 100%; min-width: 0; }
+.captcha-widget[aria-disabled='true'] { pointer-events: none; }
+.plan-price span { font-size: 0.875rem; font-weight: var(--fw-base); }
+.Toastify__toast { font-family: var(--ff-sans); color: var(--color-graphite); background: var(--color-cream); }
+.Toastify__toast-container { --toastify-color-success: var(--color-green-root); }
 @media (prefers-reduced-motion: reduce) { .testimonial-track { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .Toastify__toast, .Toastify__toast * { animation: none !important; transition: none !important; } }

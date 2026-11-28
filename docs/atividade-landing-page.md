@@ -1,116 +1,111 @@
-# Guias — Landing Page
+# Learn to Learn English — conformidade acadêmica
 
-Fonte: [material da disciplina](https://maze-leaf-ed4.notion.site/Desenvolvimento-Web-Segundo-BI-3b3f1f16927f803cabcad5d336c35c22), consultado em 18/11/2026.
-O conteúdo estava acessível, incluindo as partes Um a Sete. A última parte do guia é
-“Netlify Functions”. O material não apresenta uma data de aula para cada parte.
-As unidades gerais de Next.js e To-Do List não foram tratadas como requisitos desta landing page.
+## Escopo e resultado
 
-## Comparação com o projeto
+Os 31 requisitos auditados possuem implementação local, incluindo as nove variáveis de ambiente configuradas para desenvolvimento. IMPLEMENTADO significa código e configuração local, com testes quando aplicáveis; não certifica serviços externos ou produção. O recebimento SMTP havia sido homologado pelo autor antes desta etapa. A integração reCAPTCHA foi testada automaticamente somente com mocks. A configuração e o destinatário de produção devem ser conferidos antes de publicar alterações que acionem deploy automático.
 
-| Item confirmado no guia | Antes | Depois / evidência |
-| --- | --- | --- |
-| Parte Um: npm, React, TypeScript, Vite, estilos globais e utilitários | Concluído | Preservados, assim como fontes e identidade visual próprias |
-| Parte Dois: cabeçalho, menu responsivo e Button reutilizável | Concluído | Preservados; Button aceita eventos, submit e disabled |
-| Parte Três: Hero e imagens exportadas do Figma | Parcial | Hero preservado; faltam rectangleOne.png e rectangleTwo.png já apontados no código |
-| Parte Quarto: soluções e componente Card | Pendente | Concluído em LandingSections e Card, com texto baseado na proposta já existente |
-| Parte Quarto: menu fecha ao navegar e bloqueia rolagem | Pendente | Concluído, com limpeza do efeito, Escape e fechamento ao mudar o breakpoint |
-| Desafio: nome e favicon próprios | Concluído | Mantidos sem alterações |
-| Parte Cinco: carrossel e TestimonialCard com texto, imagem e estrelas por props | Pendente | Parcial: estrutura concluída, controles anterior/próximo, pausa, pausa ao passar o mouse e movimento reduzido; conteúdo oficial ainda pendente |
-| Parte Seis: cartões de planos, destaque premium e responsividade | Pendente | Parcial: estrutura concluída; modalidades ilustrativas e valores sob consulta até definição oficial |
-| Parte Seis: Fetch API e tratamento de respostas | Pendente | Concluído em src/services/contact.ts, integrado ao formulário |
-| Parte Sete: endpoint send-email, POST/OPTIONS e JSON | Pendente | Concluído em netlify/functions/send-email.ts |
-| Parte Sete: validação no servidor, CORS e erros HTTP | Pendente | Concluído: 200, 204, 400, 405, 422, 500; 403 adicional para origem divergente configurada |
-| Parte Sete: envio SMTP e credenciais no servidor | Pendente | Parcial: implementado e testado com SMTP local; validação com provedor real depende de configuração autorizada |
-| Parte Sete: netlify.toml, alias /api/*, TypeScript das functions | Pendente | Concluído; build inclui checagem de tipos das functions |
-| Parte Sete: template de ambiente e proteção do .env | Pendente | Concluído em .env.example e .gitignore |
-| Extra: reCAPTCHA v2 | Pendente | Opcional; não implementado, depende de chave e domínio e altera a interface |
-| Extras: Toastify e Lottie | Pendente | Opcionais; retorno de envio já é exibido sem biblioteca adicional; animações Lottie não adicionadas |
+| # | Categoria | Requisito | Estado | Evidência |
+| --- | --- | --- | --- | --- |
+| 1 | Desafio | Card reutilizável | IMPLEMENTADO | components/Card.tsx |
+| 2 | Desafio | Nome e título próprios | IMPLEMENTADO | index.html e pages/Home.tsx |
+| 3 | Desafio | Favicon personalizado | IMPLEMENTADO | public/favicon.svg: livro original verde e creme |
+| 4 | Desafio | TestimonialCard independente | IMPLEMENTADO | components/TestimonialCard.tsx |
+| 5 | Desafio | TestimonialCard na Home | IMPLEMENTADO | Home → LandingSections → TestimonialCard |
+| 6 | Desafio | Textos, imagem e estrelas por props | IMPLEMENTADO | TestimonialCardProps |
+| 7 | Guia | Seção de depoimentos | IMPLEMENTADO | LandingSections.tsx |
+| 8 | Guia | Carrossel animado, contínuo e responsivo | IMPLEMENTADO | Clones e reposicionamento sem transição |
+| 9 | Guia | Pausa ao passar o mouse | IMPLEMENTADO | Hover, foco, pausa manual e movimento reduzido |
+| 10 | Guia | Planos e preços | IMPLEMENTADO | Três preços mensais demonstrativos |
+| 11 | Guia | Fetch API | IMPLEMENTADO | services/contact.ts |
+| 12 | Guia | Netlify Function send-email | IMPLEMENTADO | netlify/functions/send-email.ts |
+| 13 | Guia | Nodemailer e SMTP | IMPLEMENTADO | Transporte preservado; testes com mocks |
+| 14 | Guia | Validação de campos e e-mail | IMPLEMENTADO | Tipos, presença, formato e limites no backend |
+| 15 | Guia | Erros e códigos HTTP | IMPLEMENTADO | 200, 204, 400, 403, 405, 422, 500 e 503 |
+| 16 | Guia | CORS | IMPLEMENTADO | Origem explícita em produção; fallback só local |
+| 17 | Guia | SMTP_USER como remetente | IMPLEMENTADO | from.address |
+| 18 | Guia | CONTACT_EMAIL como destinatário | IMPLEMENTADO | to |
+| 19 | Guia | Visitante como replyTo | IMPLEMENTADO | replyTo |
+| 20 | Guia | Variáveis de ambiente configuradas | IMPLEMENTADO | Nove variáveis locais presentes; origem vazia válida somente para desenvolvimento |
+| 21 | Guia | .env.example | IMPLEMENTADO | Exemplos; senhas e chaves vazias |
+| 22 | Guia | .env protegido | IMPLEMENTADO | .gitignore |
+| 23 | Guia | Código publicável sem credenciais | IMPLEMENTADO | Segredos ficam no .env ignorado; sem logs de valores |
+| 24 | Guia | tsconfig.functions.json | IMPLEMENTADO | Types Node e checagem no build |
+| 25 | Guia | netlify.toml | IMPLEMENTADO | Build, functions, Vite 5174 e proxy 8888 |
+| 26 | Guia | Redirecionamento /api/* | IMPLEMENTADO | /.netlify/functions/:splat |
+| 27 | Guia | Configuração de build e deploy | IMPLEMENTADO | Configuração local; nenhum deploy nesta etapa |
+| 28 | Extra | reCAPTCHA v2 Checkbox | IMPLEMENTADO | react-google-recaptcha; ativação exige chaves próprias |
+| 29 | Extra | Bloqueio sem reCAPTCHA válido | IMPLEMENTADO | Cliente e servidor; verificação antes do SMTP |
+| 30 | Extra | React Toastify | IMPLEMENTADO | Sucesso/erro e toastId único |
+| 31 | Extra | LottieFiles | IMPLEMENTADO | LottieLight, JSON original local e lazy loading |
 
-Não foram inventados depoimentos reais, fotos de clientes, preços, promoções ou
-integração de autenticação. “Entrar” permanece desabilitado: não há requisito de
-login nos guias. Os novos exemplos de depoimentos e planos são explicitamente
-ilustrativos; precisam de conteúdo aprovado para uso comercial.
+Os caminhos components/, services/ e pages/ são relativos a src/.
 
-## Execução local
+## Execução e dependências
 
-Use Node.js 24 ou superior (o executor de testes usa suporte nativo a TypeScript),
-com as dependências instaladas por `npm ci`.
+Use Node.js 24 e npm. Na pasta que contém package.json e netlify.toml:
 
 ```sh
-npm run dev
+npm ci
 npm run dev:netlify
 ```
 
-Execute um servidor por vez. O primeiro serve somente a interface. Para testar o
-formulário e os endpoints, use o segundo e abra `http://localhost:8888`.
-O Netlify Dev inicia o Vite em `127.0.0.1:5174` e encaminha as functions. A porta
-5173 foi evitada por estar ocupada por outro projeto via Docker. Execute os comandos
-no diretório `segundobi/realproject`, onde estão `package.json` e `netlify.toml`.
-O modo offline
-evita login e acesso às configurações de um site remoto; não faz deploy.
+Acesse http://localhost:8888. O Vite usa http://127.0.0.1:5174. npm run dev executa somente a interface. Execute uma opção por vez. O modo offline da CLI não faz deploy e não simula os serviços externos necessários durante o funcionamento real.
 
-Copie `.env.example` para `.env` e preencha localmente:
+Dependências adicionadas:
 
-| Variável | Finalidade |
-| --- | --- |
-| SMTP_HOST | Host SMTP do provedor |
-| SMTP_PORT | Porta SMTP (587 por padrão) |
-| SMTP_SECURE | true para TLS direto, normalmente porta 465; false para STARTTLS, normalmente 587 |
-| SMTP_USER | Conta remetente autenticada |
-| SMTP_PASS | Senha SMTP ou senha de aplicativo do provedor |
-| CONTACT_EMAIL | Destinatário das mensagens |
-| ALLOWED_ORIGIN | Origem permitida, sem barra final; deixe vazio no teste local |
+- react-toastify: notificações, com um ToastContainer e identificador estável.
+- react-google-recaptcha e @types/react-google-recaptcha: widget v2 Checkbox e tipagens.
+- lottie-react: componente LottieLight com renderizador SVG sem expressões.
+- Vitest, jsdom e Testing Library: testes da interface sem carregar .env.
 
-Nunca use prefixo `VITE_` para credenciais. Não versione `.env`. Sem configuração
-SMTP, uma mensagem válida recebe erro 500 e a interface mantém os campos para nova
-tentativa. Isso não deve ser confundido com envio bem-sucedido.
+## Variáveis e configuração manual
 
-O endpoint principal é `/.netlify/functions/send-email`; o alias é `/api/send-email`.
-Ambos recebem POST JSON com `email` e `message`. O servidor limita o e-mail a 254
-caracteres e a mensagem a 5000, trata JSON inválido e tipos inesperados, escapa o
-HTML e não devolve erros internos do provedor. A origem configurada limita o CORS;
-isso não substitui autenticação ou proteção contra abuso.
+Não sobrescreva um .env existente. Em cópias novas, use .env.example como modelo. O ambiente local já foi configurado pelo desenvolvedor; chaves e credenciais nunca devem ser copiadas para arquivos versionáveis.
 
-Exemplo no PowerShell, com Netlify Dev em execução:
+- SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS e CONTACT_EMAIL: valores SMTP existentes preservados. O remetente é SMTP_USER, o destinatário é CONTACT_EMAIL e o visitante é usado somente como replyTo.
+- VITE_RECAPTCHA_SITE_KEY: chave pública do reCAPTCHA **v2 Checkbox**, incorporada ao frontend durante o build.
+- RECAPTCHA_SECRET_KEY: segredo exclusivo da function. Nunca use prefixo VITE_ para esse valor.
+- ALLOWED_ORIGIN: origem completa do site, por exemplo https://seu-site.netlify.app, sem caminho ou barra final. Obrigatória em produção. Vazia em desenvolvimento permite apenas localhost/127.0.0.1 nas portas 8888 e 5174.
 
-```powershell
-Invoke-RestMethod -Uri http://localhost:8888/api/send-email -Method Post -ContentType 'application/json' -Body '{"email":"teste@example.com","message":"Olá!"}'
-```
+Sem chave pública, o formulário informa indisponibilidade e bloqueia o envio. Sem segredo, o backend retorna 503. Não há bypass de reCAPTCHA. As chaves de teste conhecidas do Google não são aceitas como configuração de produção.
 
-Não é preciso usar SMTP real para a suíte automatizada: os testes usam mocks e um
-servidor SMTP efêmero em 127.0.0.1, sem entrega externa e sem credenciais reais.
+Passos manuais para ativação:
 
-## Verificação
+1. Cadastre um reCAPTCHA v2 — Checkbox no console do Google. Autorize localhost para desenvolvimento e os domínios reais de hospedagem. Mantenha a verificação de domínio habilitada.
+2. Acrescente VITE_RECAPTCHA_SITE_KEY e RECAPTCHA_SECRET_KEY ao .env local, preservando as linhas SMTP existentes. Reinicie o Netlify Dev após configurar.
+3. Na Netlify, disponibilize VITE_RECAPTCHA_SITE_KEY no escopo Builds; RECAPTCHA_SECRET_KEY e as variáveis SMTP no escopo Functions.
+4. Configure ALLOWED_ORIGIN no escopo Functions com a origem exata do site. Previews exigem configuração por contexto e autorização do domínio no Google. Outras origens são rejeitadas.
+5. Em uma publicação futura, gere novo build para incorporar a chave pública e homologue o widget com chaves próprias. Esta etapa não alterou configurações remotas.
+
+O backend envia o segredo apenas no corpo POST HTTPS ao siteverify, com timeout de oito segundos. Exige success estritamente verdadeiro e hostname compatível com a origem configurada, antes de criar o transporte SMTP. Tokens ausentes, inválidos, expirados ou reutilizados não autorizam envio. O widget é resetado após cada tentativa porque tokens têm uso único.
+
+Referências: [verificação reCAPTCHA](https://developers.google.com/recaptcha/docs/verify), [domínios autorizados](https://developers.google.com/recaptcha/docs/settings) e [deduplicação Toastify](https://fkhadra.github.io/react-toastify/prevent-duplicate/).
+
+## Arte, preços e acessibilidade
+
+public/favicon.svg é uma arte vetorial original de um livro aberto nas cores da aplicação. index.html mantém a referência /favicon.svg; o conteúdo padrão foi substituído.
+
+src/assets/learning-book.json é uma animação original criada para este projeto, sem imagens, fontes, expressões, URLs ou assets externos. A arte original do favicon e dessa animação pode ser reutilizada sob CC0-1.0. A biblioteca lottie-react usa licença MIT. Isso não altera a licença dos demais assets existentes.
+
+A animação é decorativa, aria-hidden, ocupa 6rem e é carregada sob demanda. Com prefers-reduced-motion, não é carregada. O carrossel mantém navegação manual sem movimento nesse modo e pausa no hover, no foco e no controle de pausa. Clones de transição ficam ocultos para leitores de tela. O reCAPTCHA usa tamanho compacto para caber no formulário móvel.
+
+Preços acadêmicos, sem cobrança ou contratação: Básico R$ 49,90/mês, Essencial R$ 89,90/mês e Premium R$ 149,90/mês. O destaque Premium foi preservado. Depoimentos e avatares continuam fictícios.
+
+## Verificação segura
 
 ```sh
 npm test
+npm run typecheck
 npm run lint
 npm run build
 ```
 
-Os testes verificam payload e confirmação no cliente, respostas inválidas, erros de
-rede, JSON malformado, tipos inesperados, campos obrigatórios, e-mail, tamanho da
-mensagem, CORS, métodos HTTP, falhas de configuração, erros SMTP, escape de HTML,
-base64 e envio SMTP completo em servidor local.
+npm test executa Node e Vitest. SMTP, envio do formulário e verificação Google usam exclusivamente mocks. O antigo servidor SMTP efêmero foi substituído. tests/no-network.mjs bloqueia a rede da suíte Node; a suíte UI bloqueia fetch e substitui widget e player por mocks. O Vitest usa envDir: false para não ler .env.
 
-Configuração e publicação no painel da Netlify continuam manuais: fornecer as
-variáveis de ambiente no contexto Functions e definir ALLOWED_ORIGIN para a URL
-pública. Nenhum login, commit, push ou deploy faz parte desta implementação.
+Cobertura: validação HTTP/CORS; configuração ausente; rejeição, expiração, hostname, JSON inválido, timeout e falha de rede do reCAPTCHA; ordem de validação antes do SMTP; payload; remetente/destinatário/replyTo; bloqueio e reset do widget; submit duplicado; notificações; preços; props; loop do carrossel; movimento reduzido e assets locais.
 
-### Resultados desta verificação
+Resultado local: 29 testes aprovados (18 Node e 11 UI), typecheck aprovado, lint aprovado e build aprovado. O bundler emite avisos de eval em módulos do lottie-web durante a análise das dependências; o player utilizado é LottieLight, sem expressões. A instalação reportou 21 alertas de dependências (20 moderados e 1 alto); não foi aplicado audit fix nem atualização geral fora do escopo.
 
-- `npm test`: 11 testes aprovados, incluindo SMTP local real, sem entrega externa.
-- `npm run lint`, `npm run build` e `git diff --check`: aprovados.
-- Netlify Dev: interface HTTP 200 e 10 verificações HTTP aprovadas, cobrindo ambos
-  os caminhos do endpoint com GET, OPTIONS e POST (JSON inválido, e-mail inválido
-  e configuração SMTP ausente).
-- Chrome headless em 1440 × 1000 e 390 × 844: navegação, carrossel, formulário com
-  respostas simuladas de sucesso/erro, bloqueio durante envio e fechamento do menu
-  aprovados; sem exceções JavaScript. Inspeção visual confirmou o ajuste da largura
-  do carrossel no celular.
-- `npm audit --omit=dev`: nenhuma vulnerabilidade de produção. A instalação
-  completa reportou 21 alertas (20 moderados e um alto) incluindo ferramentas de
-  desenvolvimento; não foi aplicado `audit fix`, para evitar atualizações fora do escopo.
+A verificação DOM não substitui inspeção visual em desktop e celular. O navegador integrado estava indisponível nesta sessão; a nova homologação visual e a validação com chaves próprias ficam pendentes. O build gera apenas artefatos locais em dist. Nenhum e-mail real, conexão SMTP real, verificação Google real, commit, push ou deploy foi realizado.
 
-O recebimento de e-mail em um provedor externo e o ambiente publicado não foram
-testados. São as verificações restantes após fornecer as configurações autorizadas.
+As imagens complementares do Hero já estavam pendentes e não fazem parte destas alterações.
