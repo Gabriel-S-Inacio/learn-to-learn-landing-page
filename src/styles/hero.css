@@ -1,0 +1,68 @@
+#hero {
+  background: var(--color-cream);
+  border-top: 0.125rem solid var(--color-green-mist);
+  height: 90vh;
+  display: flex;
+}
+
+#hero > img {
+  position: absolute;
+  right: 0;
+  height: 60%;
+  padding-left: 30%;
+}
+
+#hero p {
+  color: var(--color-graphite);
+}
+
+#hero .content {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  text-align: center;
+  gap: 1.75rem;
+}
+
+#hero .content > div {
+  width: fit-content;
+  align-self: center;
+  margin-bottom: 20%;
+}
+
+@media (width >= 1280px) {
+  #hero {
+    background: var(--color-cream);
+    border-top: none;
+  }
+
+  #hero > span {
+    position: absolute;
+    top: 0;
+  }
+
+  #hero > img {
+    top: 0;
+    height: 82%;
+    padding-left: 55%;
+  }
+
+  #hero .content {
+    gap: 2.5rem;
+  }
+
+  #hero .content > div :first-child {
+    width: 10.625rem;
+  }
+
+  #hero .content p {
+    width: 80%;
+    align-self: center;
+  }
+
+  #hero .content p:first-of-type {
+    color: var(--color-green-forest);
+    font-weight: var(--fw-bold);
+  }
+}

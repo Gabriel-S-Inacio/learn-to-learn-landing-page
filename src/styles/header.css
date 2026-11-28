@@ -1,0 +1,88 @@
+header {
+  background: var(--color-cream);
+  border-bottom: 0.0625rem solid var(--color-green-mist);
+}
+
+header nav {
+  gap: 1.5rem;
+}
+
+.brand-link {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: 9.5rem;
+  height: auto;
+}
+
+.reverse-color {
+  color: var(--color-green-root);
+}
+
+.reverse-color:hover {
+  color: var(--color-green-forest);
+}
+
+.ml-lg {
+  margin-right: 2.875rem;
+}
+
+.mobile-menu {
+  display: initial;
+  z-index: 3;
+}
+
+.mobile-menu-content {
+  position: absolute;
+  display: flex;
+  top: 0;
+  left: 0;
+  padding-top: 2.25rem;
+  width: 100vw;
+  height: 100vh;
+  background: var(--color-cream);
+  z-index: 3;
+  overflow-y: auto;
+}
+
+.mobile-menu-content ul {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+}
+
+.mobile-menu-content a {
+  font-size: var(--fs-lg);
+}
+
+@media (width >= 768px) {
+  .brand-logo {
+    width: 12rem;
+  }
+}
+
+@media (width >= 1280px) {
+  header {
+    position: relative;
+    z-index: 1;
+    background: var(--color-cream);
+  }
+
+  .brand-logo {
+    width: 13.75rem;
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  .mobile-menu-content {
+    display: none;
+  }
+}

@@ -1,0 +1,24 @@
+.landing-section { padding-block: 4rem; display: grid; gap: 2rem; scroll-margin-top: 1rem; }
+.section-heading { text-align: center; display: grid; gap: 1rem; }
+.landing-card { min-width: 0; padding: 1.75rem; border: 1px solid var(--color-green-sage); border-radius: 0.75rem; display: flex; flex-direction: column; gap: 1.25rem; background: var(--color-cream); }
+.landing-card h3 { font-size: 1.5rem; }
+.landing-card hr { border: 0; height: 0.25rem; background: var(--color-green-sage); margin-top: auto; }
+#testimonials { background: var(--color-green-mist); }
+.testimonial-carousel { min-width: 0; }
+.testimonial-window { overflow: hidden; }
+.testimonial-track { display: flex; transition: transform 400ms ease; }
+.testimonial-slide { flex: 0 0 100%; min-width: 0; }
+.testimonial-card { text-align: center; align-items: center; max-width: 38rem; min-height: 22rem; margin-inline: auto; }
+.testimonial-card img { border-radius: 50%; }
+.carousel-controls { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: center; }
+.pricing-card ul { display: grid; gap: 0.75rem; }
+.pricing-card .btn-primary { margin-top: auto; text-align: center; }
+.pricing-card.premium { border: 0.1875rem solid var(--color-green-root); }
+.plan-price { font-weight: var(--fw-bold); font-size: 1.25rem; color: var(--color-green-root); }
+.contact-form { width: 100%; max-width: 38rem; margin-inline: auto; display: grid; gap: 0.75rem; }
+.contact-form input, .contact-form textarea { width: 100%; min-width: 0; padding: 0.75rem; border: 1px solid var(--color-green-moss); border-radius: 0.4rem; background: var(--color-cream); color: var(--color-graphite); }
+.contact-form textarea { resize: vertical; }
+.contact-form label { font-weight: var(--fw-bold); }
+.contact-form [role='status'] { min-height: 1.6em; }
+.contact-form button:disabled { opacity: 0.65; cursor: wait; }
+@media (prefers-reduced-motion: reduce) { .testimonial-track { transition: none; } }
