@@ -27,8 +27,17 @@ export default function Home() {
     }
   }, [showMobileMenu])
 
-  const goToContact = () => { window.location.hash = 'contact' }
-  const goToMethod = () => { window.location.hash = 'solution' }
+  const goToSection = (id: string) => {
+    const section = document.getElementById(id)
+    if (!section) return
+    if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`)
+    section.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start',
+    })
+  }
+  const goToContact = () => goToSection('contact')
+  const goToMethod = () => goToSection('solution')
 
   return (
     <>

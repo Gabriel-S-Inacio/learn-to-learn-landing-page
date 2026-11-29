@@ -1,14 +1,23 @@
-.btn-primary {
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  background: var(--color-green-root);
-  color: var(--color-cream);
+  min-height: 3rem;
   font-weight: var(--fw-bold);
   font-size: var(--fs-sm);
-  padding-block: 0.825rem;
-  padding-inline: 1.5rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  padding: 0.75rem 1.25rem;
   border-radius: 0.4rem;
   cursor: pointer;
   border: solid transparent 0.15rem;
+}
+
+.btn-primary {
+  background: var(--color-green-root);
+  color: var(--color-cream);
 }
 
 .btn-primary:hover {
@@ -18,16 +27,9 @@
 }
 
 .btn-secondary {
-  width: 100%;
   background: transparent;
   color: var(--color-green-root);
-  font-weight: var(--fw-bold);
-  font-size: var(--fs-sm);
-  padding-block: 0.825rem;
-  padding-inline: 1.5rem;
-  border-radius: 0.4rem;
-  cursor: pointer;
-  border: solid var(--color-green-root) 0.15rem;
+  border-color: var(--color-green-root);
 }
 
 .btn-secondary:hover {

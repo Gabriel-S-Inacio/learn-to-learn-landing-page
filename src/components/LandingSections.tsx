@@ -3,12 +3,15 @@ import Card from './Card'
 import TestimonialCard from './TestimonialCard'
 import EducationalAnimation from './EducationalAnimation'
 import useReducedMotion from '../hooks/useReducedMotion'
+import marinaPhoto from '../assets/testimonials/marina.jpg'
+import lucasPhoto from '../assets/testimonials/lucas.jpg'
+import claraPhoto from '../assets/testimonials/clara.jpg'
 import '../styles/sections.css'
 
 const testimonials = [
-  { name: 'Aluno A', text: 'Conectar o inglês ao meu dia a dia tornou a prática mais natural.', stars: 5 },
-  { name: 'Aluno B', text: 'Aprender passo a passo me ajudou a organizar meus estudos.', stars: 4 },
-  { name: 'Aluno C', text: 'Praticar a comunicação me deu mais confiança para continuar.', stars: 5 },
+  { name: 'Marina Alves', image: marinaPhoto, text: 'Conectar o inglês ao meu dia a dia tornou a prática mais natural.', stars: 5 },
+  { name: 'Lucas Martins', image: lucasPhoto, text: 'Aprender passo a passo me ajudou a organizar meus estudos.', stars: 4 },
+  { name: 'Clara Santos', image: claraPhoto, text: 'Praticar a comunicação me deu mais confiança para continuar.', stars: 5 },
 ]
 
 export default function LandingSections() {
@@ -19,7 +22,6 @@ export default function LandingSections() {
   const reducedMotion = useReducedMotion()
   const count = testimonials.length
   const active = (position - 1 + count) % count
-  const [paused, setPaused] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const move = useCallback((direction: number) => {
@@ -30,6 +32,12 @@ export default function LandingSections() {
       setPosition((current) => current + direction)
     }
   }, [reducedMotion, count])
+
+  function goTo(index: number) {
+    const distance = index - active
+    if (!distance) return
+    move(Math.abs(distance) === count - 1 ? -Math.sign(distance) : distance)
+  }
 
   function finishTransition() {
     if (position === 0 || position === count + 1) {
@@ -45,10 +53,10 @@ export default function LandingSections() {
   }
 
   useEffect(() => {
-    if (paused || hovered || focused || reducedMotion) return
+    if (hovered || focused || reducedMotion) return
     const timer = window.setInterval(() => move(1), 6000)
     return () => window.clearInterval(timer)
-  }, [paused, hovered, focused, reducedMotion, move])
+  }, [hovered, focused, reducedMotion, move])
 
   // A preference change can cancel the CSS transition before transitionend fires.
   useEffect(() => {
@@ -79,28 +87,46 @@ export default function LandingSections() {
       <section id="testimonials" className="landing-section" aria-labelledby="testimonials-title">
         <div className="container section-heading">
           <h2 id="testimonials-title">Depoimentos</h2>
-          <p>Exemplos fictícios para demonstração acadêmica do carrossel.</p>
+          <p>Nomes e depoimentos fictícios para demonstração acadêmica. Fotografias ilustrativas de pessoas sem vínculo com a plataforma.</p>
         </div>
         <div className="container testimonial-carousel" role="region" aria-roledescription="carrossel" aria-label="Depoimentos ilustrativos"
           onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
           onFocusCapture={() => setFocused(true)}
-          onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
-          <div className="testimonial-window">
+          onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
+          onKeyDown={(event) => {
+            if (event.altKey || event.ctrlKey || event.metaKey) return
+            if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) }
+            if (event.key === 'ArrowRight') { event.preventDefault(); move(1) }
+            if (event.key === 'Home') { event.preventDefault(); goTo(0) }
+            if (event.key === 'End') { event.preventDefault(); goTo(count - 1) }
+          }}>
+          <div className="testimonial-stage">
+            <button className="carousel-icon-button" type="button" onClick={() => move(-1)} aria-label="Depoimento anterior" aria-controls="testimonial-slides">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+            </button>
+          <div className="testimonial-window" id="testimonial-slides">
             <div className="testimonial-track" data-transition={transition ? 'on' : 'off'}
               style={{ transform: `translateX(-${position * 100}%)`, transition: transition ? undefined : 'none' }}
               onTransitionEnd={(event) => { if (event.target === event.currentTarget && event.propertyName === 'transform') finishTransition() }}>
               {[testimonials[count - 1], ...testimonials, testimonials[0]].map((item, index) => (
                 <div key={`${item.name}-${index}`} className="testimonial-slide" aria-hidden={index === 0 || index === count + 1 || active !== index - 1}>
-                  <TestimonialCard {...item} image="/avatar-example.svg" />
+                  <TestimonialCard {...item} />
                 </div>
               ))}
             </div>
           </div>
+            <button className="carousel-icon-button" type="button" onClick={() => move(1)} aria-label="Próximo depoimento" aria-controls="testimonial-slides">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+            </button>
+          </div>
           <div className="carousel-controls">
-            <button className="btn-wrapper" type="button" onClick={() => move(-1)}>Anterior</button>
-            <span>{active + 1} / {testimonials.length}</span>
-            <button className="btn-wrapper" type="button" onClick={() => move(1)}>Próximo</button>
-            <button className="btn-wrapper" type="button" onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Reproduzir' : 'Pausar'}</button>
+            <div className="carousel-dots" role="group" aria-label="Escolher depoimento">
+              {testimonials.map((item, index) => (
+                <button key={item.name} className="carousel-dot" type="button" onClick={() => goTo(index)}
+                  aria-label={`Ir para depoimento ${index + 1} de ${count}`}
+                  aria-current={active === index ? 'true' : undefined} aria-controls="testimonial-slides" />
+              ))}
+            </div>
           </div>
         </div>
       </section>

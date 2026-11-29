@@ -60,7 +60,7 @@ Dependências adicionadas:
 
 ## Variáveis e configuração manual
 
-Não sobrescreva um .env existente. Em cópias novas, use .env.example como modelo. O ambiente local já foi configurado pelo desenvolvedor; chaves e credenciais nunca devem ser copiadas para arquivos versionáveis.
+Não sobrescreva um .env existente. Em cópias novas, use .env.example como modelo. Nenhuma chave foi inserida automaticamente no .env nesta implementação.
 
 - SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS e CONTACT_EMAIL: valores SMTP existentes preservados. O remetente é SMTP_USER, o destinatário é CONTACT_EMAIL e o visitante é usado somente como replyTo.
 - VITE_RECAPTCHA_SITE_KEY: chave pública do reCAPTCHA **v2 Checkbox**, incorporada ao frontend durante o build.
@@ -87,9 +87,9 @@ public/favicon.svg é uma arte vetorial original de um livro aberto nas cores da
 
 src/assets/learning-book.json é uma animação original criada para este projeto, sem imagens, fontes, expressões, URLs ou assets externos. A arte original do favicon e dessa animação pode ser reutilizada sob CC0-1.0. A biblioteca lottie-react usa licença MIT. Isso não altera a licença dos demais assets existentes.
 
-A animação é decorativa, aria-hidden, ocupa 6rem e é carregada sob demanda. Com prefers-reduced-motion, não é carregada. O carrossel mantém navegação manual sem movimento nesse modo e pausa no hover, no foco e no controle de pausa. Clones de transição ficam ocultos para leitores de tela. O reCAPTCHA usa tamanho compacto para caber no formulário móvel.
+A animação é decorativa, aria-hidden, ocupa 6rem e é carregada sob demanda. Com prefers-reduced-motion, não é carregada. O carrossel mantém navegação manual sem movimento nesse modo e pausa no hover e no foco. Clones de transição ficam ocultos para leitores de tela. O reCAPTCHA usa tamanho compacto para caber no formulário móvel.
 
-Preços acadêmicos, sem cobrança ou contratação: Básico R$ 49,90/mês, Essencial R$ 89,90/mês e Premium R$ 149,90/mês. O destaque Premium foi preservado. Depoimentos e avatares continuam fictícios.
+Preços acadêmicos, sem cobrança ou contratação: Básico R$ 49,90/mês, Essencial R$ 89,90/mês e Premium R$ 149,90/mês. O destaque Premium foi preservado. Nomes e depoimentos continuam fictícios. As três fotografias são ilustrativas, sem vínculo ou endosso das pessoas retratadas, e estão armazenadas localmente; fontes e licença em [src/assets/testimonials/README.md](../src/assets/testimonials/README.md). O carrossel usa setas laterais, indicadores clicáveis e pausa automática ao passar o mouse ou receber foco, além de navegação com setas do teclado, Home e End.
 
 ## Verificação segura
 
@@ -104,7 +104,7 @@ npm test executa Node e Vitest. SMTP, envio do formulário e verificação Googl
 
 Cobertura: validação HTTP/CORS; configuração ausente; rejeição, expiração, hostname, JSON inválido, timeout e falha de rede do reCAPTCHA; ordem de validação antes do SMTP; payload; remetente/destinatário/replyTo; bloqueio e reset do widget; submit duplicado; notificações; preços; props; loop do carrossel; movimento reduzido e assets locais.
 
-Resultado local: 29 testes aprovados (18 Node e 11 UI), typecheck aprovado, lint aprovado e build aprovado. O bundler emite avisos de eval em módulos do lottie-web durante a análise das dependências; o player utilizado é LottieLight, sem expressões. A instalação reportou 21 alertas de dependências (20 moderados e 1 alto); não foi aplicado audit fix nem atualização geral fora do escopo.
+Resultado local: 37 testes aprovados (18 Node e 19 UI), incluindo navegação por âncoras, dots e teclado; typecheck aprovado, lint aprovado e build aprovado. O bundler emite avisos de eval em módulos do lottie-web durante a análise das dependências; o player utilizado é LottieLight, sem expressões. A instalação reportou 21 alertas de dependências (20 moderados e 1 alto); não foi aplicado audit fix nem atualização geral fora do escopo.
 
 A verificação DOM não substitui inspeção visual em desktop e celular. O navegador integrado estava indisponível nesta sessão; a nova homologação visual e a validação com chaves próprias ficam pendentes. O build gera apenas artefatos locais em dist. Nenhum e-mail real, conexão SMTP real, verificação Google real, commit, push ou deploy foi realizado.
 
